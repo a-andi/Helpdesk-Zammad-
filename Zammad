@@ -1,0 +1,74 @@
+root:
+
+sudo apt update && sudo apt upgrade -y
+sudo apt-get install default-jdk -y
+java -version
+sudo apt-get install apt-transport-https gnupg -y
+
+wget -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch | apt-key add -
+curl -fsSL https://artifacts.elastic.co/GPG-KEY-elasticsearch | gpg --dearmor | tee /etc/apt/trusted.gpg.d/elasticsearch.gpg> /dev/null
+echo "deb [signed-by=/etc/apt/trusted.gpg.d/elasticsearch.gpg] https://artifacts.elastic.co/packages/7.x/apt stable main" | tee /etc/apt/sources.list.d/elastic-7.x.list > /dev/null 
+apt-get update -y
+
+sudo apt-get install elasticsearch -y
+systemctl start elasticsearch
+systemctl enable elasticsearch
+systemctl status elasticsearch
+
+/usr/share/elasticsearch/bin/elasticsearch-plugin install ingest-attachment
+
+systemctl restart elasticsearch
+
+sudo apt install apache2 -y
+
+systemctl start apache2
+systemctl enable apache2
+systemctl status apache2
+
+curl -fsSL https://dl.packager.io/srv/zammad/zammad/key | gpg --dearmor | tee /etc/apt/keyrings/pkgr-zammad.gpg> /dev/null
+echo "deb [signed-by=/etc/apt/keyrings/pkgr-zammad.gpg] https://dl.packager.io/srv/deb/zammad/zammad/stable/ubuntu 24.04 main" | tee /etc/apt/sources.list.d/zammad.list > /dev/null 
+
+sudo apt-get update -y
+
+sudo apt-get install zammad -y
+
+==============================================
+domain A record
+====================================
+
+cd /etct/apache2/sites-available
+nano zamad.conf
+	<virtualHost *:80
+		servername <server.domain.com>
+
+a2dissite 000-default.conf
+
+systemctl reload apache2
+systemctl status apache2
+
+sudo apt update && sudo apt upgrade -y
+
+ufw
+
+sudo apt install certbot python3-certbot-apache -y
+
+sudo certbot --apache -d <name serve and domain>
+
+sudo certbot renew --dry-run
+
+systemctl list-timers | grep certbot
+
+systemctl reload apache2
+
+browser :
+
+
+
+
+
+
+
+
+
+
+ 
